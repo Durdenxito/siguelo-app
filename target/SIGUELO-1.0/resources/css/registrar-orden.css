@@ -1,0 +1,308 @@
+/* ============================================== */
+/* registrar-orden.css                          */
+/* Estilos para el formulario de registro de orden*/
+/* ============================================== */
+
+/* --- Importar estilos base --- */
+/* Reutilizamos el header, botones, etc. de dashboard.css */
+/* Asumiendo que dashboard.css ya está cargado o importado, */
+/* o re-declaramos los estilos base necesarios. */
+
+/* --- Reset y fuente (Tomado de dashboard.css) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- Header del Dashboard (Tomado de dashboard.css) --- */
+.dashboard-header {
+    background: linear-gradient(135deg, #00A8E8 0%, #0077B6 100%);
+    color: white;
+    padding: 20px 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header-left h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.header-left p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    text-align: right;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.user-role {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.btn-logout {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: white;
+    color: #0077B6;
+}
+
+/* --- Estilos de Botones (Reutilizados) --- */
+.btn-action {
+    background: #00A8E8;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-action:hover {
+    background: #0077B6;
+    box-shadow: 0 4px 12px rgba(0, 120, 182, 0.3);
+    transform: translateY(-2px);
+}
+
+/* --- Contenedor Principal y Navegación --- */
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 40px;
+}
+
+.page-navigation {
+    margin-bottom: 25px;
+}
+
+.btn-back {
+    color: #555;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 16px;
+}
+.btn-back:hover {
+    color: #0077B6;
+}
+
+/* --- Contenedor del formulario --- */
+.form-container {
+    max-width: 900px;
+    margin: 0 auto; /* Centrado */
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+.form-section {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e0e0e0;
+}
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.form-section h3 {
+    font-size: 22px;
+    color: #0077B6; /* Azul oscuro */
+    margin-bottom: 20px;
+}
+
+/* --- Grupos de campos --- */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #00A8E8; /* Celeste */
+    box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.1);
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-group small {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* --- Contenedor de Pedidos --- */
+#pedidos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Espacio entre items de pedido */
+}
+
+.pedido-item {
+    border: 1px dashed #c3cfe2;
+    border-radius: 10px;
+    padding: 25px;
+    position: relative;
+    background: #fdfdfd;
+}
+
+.pedido-item h4 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- Botones Específicos del Formulario --- */
+.btn-submit {
+    /* Botón principal de envío */
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.btn-add-pedido {
+    /* Botón verde para añadir */
+    background: #7ED321;
+    font-weight: 600;
+}
+.btn-add-pedido:hover {
+    background: #388E3C;
+}
+
+.btn-delete-pedido {
+    /* Botón rojo para eliminar */
+    background: #D0021B;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transition: all 0.3s ease;
+}
+.btn-delete-pedido:hover {
+    background: #a00014;
+}
+
+/* --- Estilos para el Mapa --- */
+.map-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.map-canvas {
+    height: 300px;
+    width: 100%;
+    background: #f0f0f0;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.map-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-calculate-route {
+    /* Botón gris para calcular ruta */
+    background: #555;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+.btn-calculate-route:hover {
+    background: #333;
+}
+
+/* --- Responsive */
+@media (min-width: 768px) {
+    .map-container {
+        /* En pantallas grandes, mapa al lado de inputs */
+        grid-template-columns: 1fr 1fr;
+    }
+    .map-canvas {
+        order: 2; /* Mapa a la derecha */
+    }
+    .map-inputs {
+        order: 1; /* Inputs a la izquierda */
+    }
+}

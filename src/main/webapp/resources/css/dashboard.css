@@ -1,0 +1,162 @@
+/* =========================================
+   ESTILO DASHBOARD (PANEL ADMINISTRATIVO)
+   ========================================= */
+
+/* Heredamos variables de main.css, pero definimos 
+   las específicas para el layout admin aquí */
+
+:root {
+    --sidebar-width: 260px;
+    --sidebar-bg: #1e293b; /* Oscuro profesional (Slate 800) */
+    --topbar-height: 70px;
+}
+
+/* --- ESTRUCTURA PRINCIPAL --- */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #f1f5f9; /* Fondo gris suave para el área de trabajo */
+}
+
+/* --- SIDEBAR (Menú Lateral) --- */
+.sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    color: white;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    position: fixed; /* Fijo al hacer scroll */
+    height: 100vh;
+    z-index: 1000;
+}
+
+/* Header del Sidebar (Logo) */
+.sidebar-header {
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: rgba(0,0,0,0.1);
+}
+
+.sidebar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+/* Lista del Menú */
+.sidebar-menu {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.menu-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    padding: 1.5rem 1.5rem 0.5rem;
+    font-weight: 700;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    color: #cbd5e1; /* Gris claro */
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+    color: white;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar-link.active {
+    color: #0ea5e9; /* Celeste corporativo */
+    background: rgba(14, 165, 233, 0.1);
+    border-left-color: #0ea5e9;
+}
+
+.sidebar-link i {
+    width: 24px;
+    font-size: 1.1rem;
+    margin-right: 10px;
+    text-align: center;
+}
+
+/* Botón de Logout */
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* --- ÁREA DE CONTENIDO (Derecha) --- */
+.admin-content {
+    flex-grow: 1;
+    margin-left: var(--sidebar-width); /* Empujamos para dejar espacio al sidebar */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- TOPBAR (Barra Superior) --- */
+.topbar {
+    height: var(--topbar-height);
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+/* --- WIDGETS Y TARJETAS --- */
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #0ea5e9;
+}
+
+.stat-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Variantes de colores para iconos */
+.icon-primary { background: #e0f2fe; color: #0ea5e9; } /* Celeste */
+.icon-success { background: #dcfce7; color: #10b981; } /* Verde */
+.icon-warning { background: #fef3c7; color: #f59e0b; } /* Naranja */

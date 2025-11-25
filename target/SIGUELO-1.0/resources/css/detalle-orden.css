@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- Header del Dashboard --- */
+.dashboard-header {
+    background: linear-gradient(135deg, #00A8E8 0%, #0077B6 100%);
+    color: white;
+    padding: 20px 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header-left h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.header-left p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    text-align: right;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.user-role {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.btn-logout {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: white;
+    color: #0077B6;
+}
+
+/* --- Estilos de Botones (Reutilizados) --- */
+.btn-action {
+    background: #00A8E8;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-action:hover {
+    background: #0077B6;
+    box-shadow: 0 4px 12px rgba(0, 120, 182, 0.3);
+    transform: translateY(-2px);
+}
+
+/* --- Contenedor Principal y Navegación --- */
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 40px;
+}
+
+.page-navigation {
+    margin-bottom: 25px;
+}
+
+.btn-back {
+    color: #555;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 16px;
+}
+.btn-back:hover {
+    color: #0077B6;
+}
+
+/* --- Contenedor de Detalle --- */
+.detail-container {
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+.detail-section {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e0e0e0;
+}
+.detail-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.detail-section h2 {
+    font-size: 22px;
+    color: #0077B6;
+    margin-bottom: 20px;
+}
+
+/* --- Tabla de Información (para Cliente y Orden) --- */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-table th, .info-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: left;
+    font-size: 14px;
+}
+
+.info-table th {
+    width: 200px; /* Ancho fijo para las etiquetas */
+    font-weight: 500;
+    color: #555;
+}
+
+.info-table td {
+    color: #333;
+}
+
+.info-table td strong {
+    font-size: 18px;
+    color: #0077B6;
+}
+
+/* --- Tabla de Pedidos (Lista) --- */
+.pedidos-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    table-layout: fixed; /* Ayuda a que las columnas se comporten */
+}
+
+.pedidos-table thead {
+    background: #f1f5f9;
+}
+
+.pedidos-table th, .pedidos-table td {
+    padding: 12px 10px;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+    font-size: 14px;
+    word-wrap: break-word; /* Evita que direcciones largas rompan la tabla */
+}
+
+.pedidos-table th {
+    font-weight: 600;
+    color: #333;
+}
+
+.pedidos-table tbody tr:nth-child(even) td {
+    /* Fondo solo en las filas de datos, no en las filas de mapa */
+    background: #fdfdfd;
+}
+
+/* --- Estilos para los Estados (reemplaza los style="..." ) --- */
+.status { font-weight: bold; }
+.status-recibido { color: #0077B6; }
+.status-proceso { color: #f59e0b; }
+.status-completado { color: #16a34a; }
+.status-cancelado { color: #dc2626; }
+.status-pendiente { color: #555; }
+.status-recogido { color: #0077B6; }
+.status-entregado { color: #16a34a; }
+.status-sin-asignar { color: gray; }
+
+/* --- Estilos del Mapa --- */
+.mapa-detalle-canvas {
+    height: 300px;
+    width: 100%;
+    background: #f0f0f0;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    margin-top: 10px;
+}

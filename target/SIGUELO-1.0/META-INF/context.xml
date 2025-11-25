@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/SIGUELO">
+  <Parameter name="GOOGLE_MAPS_API_KEY" value="${env.GOOGLE_MAPS_API_KEY}" override="false"/>
+</Context>

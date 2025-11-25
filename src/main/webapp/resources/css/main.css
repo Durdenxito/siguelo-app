@@ -1,0 +1,318 @@
+/* =========================================================
+   MAIN.CSS - ESTILO GLOBAL GOODFELLAS (TRACKING + LOGIN)
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+:root {
+    /* --- PALETA CORPORATIVA --- */
+    --brand-primary: #0ea5e9;       /* Celeste vibrante (Sky Blue) */
+    --brand-dark: #0284c7;          /* Azul más oscuro para hover */
+    --brand-light: #e0f2fe;         /* Celeste muy pálido para fondos */
+    --brand-surface: #ffffff;       /* Blanco puro */
+    
+    /* --- TEXTOS --- */
+    --text-main: #0f172a;           /* Gris oscuro casi negro */
+    --text-muted: #64748b;          /* Gris medio */
+
+    /* --- EFECTOS & BORDES --- */
+    --shadow-card: 0 10px 30px -5px rgba(14, 165, 233, 0.15);
+    --shadow-hover: 0 20px 40px -5px rgba(14, 165, 233, 0.25);
+    --radius-lg: 20px;
+    --radius-pill: 50px;
+}
+
+/* --- CONFIGURACIÓN BASE --- */
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #f8fafc;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Fondo degradado global (Cielo) */
+.bg-sky-gradient {
+    background: linear-gradient(180deg, var(--brand-light) 0%, #f8fafc 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 600px;
+    z-index: -1;
+}
+
+/* --- NAVBAR (CABECERA) --- */
+.navbar-courier {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+    padding: 0.8rem 0;
+}
+
+.brand-text {
+    color: var(--brand-primary);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: var(--text-main) !important;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--brand-primary) !important;
+}
+
+/* Botón "Intranet" del menú */
+.btn-login-courier {
+    background-color: var(--brand-surface);
+    color: var(--brand-primary);
+    border: 2px solid var(--brand-light);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-login-courier:hover {
+    border-color: var(--brand-primary);
+    background-color: var(--brand-primary);
+    color: white;
+}
+
+/* --- FOOTER (PIE DE PÁGINA) --- */
+.footer-courier {
+    background: white;
+    border-top: 1px solid #f1f5f9;
+    padding: 2rem 0;
+    margin-top: auto; /* Vital para Sticky Footer */
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   SECCIÓN: TRACKING (SEGUIMIENTO)
+   ========================================= */
+
+/* Caja de búsqueda */
+.search-card {
+    background: var(--brand-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid white;
+    box-shadow: var(--shadow-card);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.search-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.input-courier-group {
+    background: #f1f5f9;
+    border-radius: var(--radius-pill);
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    /* Ajustes de centrado */
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.input-courier-group:focus-within {
+    background: white;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px var(--brand-light);
+}
+
+.input-courier {
+    border: none;
+    background: transparent;
+    flex-grow: 1;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.1rem;
+    outline: none;
+    color: var(--text-main);
+    min-width: 0; /* Permite encogerse */
+}
+
+.btn-search-courier {
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 0.8rem 2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    white-space: nowrap; /* Evita que el texto baje */
+}
+
+.btn-search-courier:hover {
+    background: var(--brand-dark);
+    transform: scale(1.05);
+}
+
+/* Tarjeta General (Detalles y Mapa) */
+.card-courier {
+    background: var(--brand-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: none;
+    overflow: hidden;
+}
+
+/* Timeline Vertical */
+.timeline-courier {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    position: relative;
+}
+
+.timeline-courier::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #e2e8f0;
+    z-index: 0;
+}
+
+.tl-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    background: var(--brand-surface);
+    padding: 0 10px;
+    width: 33%;
+}
+
+.tl-dot {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 3px solid #cbd5e1;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cbd5e1;
+    transition: all 0.4s;
+}
+
+.tl-item.active .tl-dot, 
+.tl-item.completed .tl-dot {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+    background: var(--brand-light);
+    transform: scale(1.2);
+}
+
+.tl-item.completed .tl-dot {
+    background: var(--brand-primary);
+    color: white;
+}
+
+
+/* =========================================
+   SECCIÓN: LOGIN (INTRANET)
+   ========================================= */
+
+/* Tarjeta flotante del login */
+.login-card-wrapper {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 3rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px -10px rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative;
+    z-index: 10;
+}
+
+/* Círculo del icono de usuario */
+.login-icon-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--brand-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+.login-card-wrapper:hover .login-icon-circle {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Inputs específicos del Login */
+.input-login {
+    border-color: #e2e8f0;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.input-login:focus {
+    box-shadow: none;
+    border-color: var(--brand-primary);
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: var(--brand-primary);
+}
+
+.input-group:focus-within .bi {
+    color: var(--brand-dark) !important;
+}
+
+/* Animación de entrada suave */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecto en botón login */
+.btn-animate {
+    background-color: var(--brand-primary);
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-animate:hover {
+    background-color: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -5px rgba(14, 165, 233, 0.4);
+}
+
+/* Responsividad */
+@media (max-width: 576px) {
+    .login-card-wrapper {
+        padding: 2rem;
+        margin: 1rem;
+    }
+    
+    .search-card {
+        padding: 2rem 1rem;
+    }
+}
