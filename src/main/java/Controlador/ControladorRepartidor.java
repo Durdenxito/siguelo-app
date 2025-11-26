@@ -49,10 +49,9 @@ public class ControladorRepartidor
             return "redirect:/usuario/login";
         }
         
-        // Verificar rol - Solo CENTRAL y ADMINISTRADOR tienen acceso
-        if (!"CENTRAL".equals(usuario.getRol()) && !"ADMINISTRADOR".equals(usuario.getRol())) 
+        if (!"ADMINISTRADOR".equals(usuario.getRol())) 
         {
-            model.addAttribute("error", "Acceso denegado. Solo personal de Central.");
+            model.addAttribute("error", "Acceso denegado. Solo Administradores.");
             return "error";
         }
         
@@ -80,10 +79,9 @@ public class ControladorRepartidor
             return "redirect:/usuario/login";
         }
         
-        // Verificar rol - Solo CENTRAL y ADMINISTRADOR tienen acceso
-        if (!"CENTRAL".equals(usuario.getRol()) && !"ADMINISTRADOR".equals(usuario.getRol())) 
+        if (!"ADMINISTRADOR".equals(usuario.getRol())) 
         {
-            model.addAttribute("error", "Acceso denegado. Solo personal de Central.");
+            model.addAttribute("error", "Acceso denegado. Solo Administradores.");
             return "error";
         }
         
@@ -119,10 +117,9 @@ public class ControladorRepartidor
             return "redirect:/usuario/login";
         }
         
-        // Verificar rol - Solo CENTRAL y ADMINISTRADOR tienen acceso
-        if (!"CENTRAL".equals(usuario.getRol()) && !"ADMINISTRADOR".equals(usuario.getRol())) 
+        if (!"ADMINISTRADOR".equals(usuario.getRol())) 
         {
-            model.addAttribute("error", "Acceso denegado. Solo personal de Central.");
+            model.addAttribute("error", "Acceso denegado. Solo Administradores.");
             return "error";
         }
         
@@ -171,10 +168,9 @@ public class ControladorRepartidor
             return "redirect:/usuario/login";
         }
         
-        // Verificar rol - Solo CENTRAL y ADMINISTRADOR tienen acceso
-        if (!"CENTRAL".equals(usuario.getRol()) && !"ADMINISTRADOR".equals(usuario.getRol()))
+        if (!"ADMINISTRADOR".equals(usuario.getRol()))
         {
-            model.addAttribute("error", "Acceso denegado. Solo personal de Central.");
+            model.addAttribute("error", "Acceso denegado. Solo Administradores.");
             return "error";
         }
         
@@ -218,10 +214,9 @@ public class ControladorRepartidor
             return "redirect:/usuario/login";
         }
         
-        // Verificar rol - Solo CENTRAL y ADMINISTRADOR tienen acceso
-        if (!"CENTRAL".equals(usuario.getRol()) && !"ADMINISTRADOR".equals(usuario.getRol()))
+        if (!"ADMINISTRADOR".equals(usuario.getRol()))
         {
-            model.addAttribute("error", "Acceso denegado. Solo personal de Central.");
+            model.addAttribute("error", "Acceso denegado. Solo Administradores.");
             return "error";
         }
         
@@ -273,10 +268,9 @@ public class ControladorRepartidor
             return "redirect:/usuario/login";
         }
         
-        // Verificar rol - Solo CENTRAL y ADMINISTRADOR tienen acceso
-        if (!"CENTRAL".equals(usuario.getRol()) && !"ADMINISTRADOR".equals(usuario.getRol()))
+        if (!"ADMINISTRADOR".equals(usuario.getRol()))
         {
-            model.addAttribute("error", "Acceso denegado. Solo personal de Central.");
+            model.addAttribute("error", "Acceso denegado. Solo Administradores.");
             return "error";
         }
         
@@ -309,10 +303,9 @@ public class ControladorRepartidor
             return "redirect:/usuario/login";
         }
         
-        // Verificar rol - Solo CENTRAL y ADMINISTRADOR tienen acceso
-        if (!"CENTRAL".equals(usuario.getRol()) && !"ADMINISTRADOR".equals(usuario.getRol()))
+        if (!"ADMINISTRADOR".equals(usuario.getRol()))
         {
-            model.addAttribute("error", "Acceso denegado. Solo personal de Central.");
+            model.addAttribute("error", "Acceso denegado. Solo Administradores.");
             return "error";
         }
         

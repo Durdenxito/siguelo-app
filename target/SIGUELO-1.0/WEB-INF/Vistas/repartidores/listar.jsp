@@ -53,9 +53,11 @@
                             <h6 class="fw-bold m-0">Conductores Activos</h6>
                             <small class="text-muted">Gestión de disponibilidad y vinculación</small>
                         </div>
-                        <a href="${pageContext.request.contextPath}/repartidores/registro" class="btn btn-primary rounded-pill btn-sm px-3 fw-bold">
-                            <i class="bi bi-person-plus-fill me-1"></i> Nuevo Repartidor
-                        </a>
+                        <c:if test="${sessionScope.usuario.rol == 'ADMINISTRADOR'}">
+                            <a href="${pageContext.request.contextPath}/repartidores/registro" class="btn btn-primary rounded-pill btn-sm px-3 fw-bold">
+                                <i class="bi bi-person-plus-fill me-1"></i> Nuevo Repartidor
+                            </a>
+                        </c:if>
                     </div>
 
                     <div class="table-responsive">

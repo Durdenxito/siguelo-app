@@ -13,6 +13,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.view.JstlView;
 import javax.servlet.ServletContext;
+import javax.servlet.FilterRegistration;
+import org.springframework.web.filter.CharacterEncodingFilter;
 
 @Configuration
 @EnableWebMvc
@@ -44,6 +46,13 @@ public class WebConfig implements WebMvcConfigurer, ServletContextAware {
         }
         if (key != null && !key.isEmpty()) {
             servletContext.setAttribute("GOOGLE_MAPS_API_KEY", key);
+        }
+        CharacterEncodingFilter f = new CharacterEncodingFilter();
+        f.setEncoding("UTF-8");
+        f.setForceEncoding(true);
+        FilterRegistration.Dynamic fr = servletContext.addFilter("characterEncodingFilter", f);
+        if (fr != null) {
+            fr.addMappingForUrlPatterns(null, false, "/*");
         }
     }
 }

@@ -57,7 +57,7 @@
             </header>
 
             <div class="p-4">
-                <form action="${pageContext.request.contextPath}/orden/registrar" method="post">
+                <form action="${pageContext.request.contextPath}/orden/registrar" method="post" accept-charset="UTF-8">
                     
                     <div class="card border-0 shadow-sm rounded-4 mb-4">
                         <div class="card-header bg-white p-4 border-bottom-0">
@@ -67,12 +67,12 @@
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label small fw-bold text-muted">Celular</label>
-                                    <input type="text" id="celular" name="celular" class="form-control" maxlength="12" placeholder="Ej: 999888777" required>
-                                    <div class="form-text">Si existe, se autocompletará. Si no, se creará uno nuevo.</div>
+                                    <input type="text" id="celular" name="celular" class="form-control" maxlength="9" inputmode="numeric" pattern="9\d{8}" title="Debe ser 9 dígitos y empezar con 9" placeholder="Ej: 999888777" required>
+                                    <div class="form-text">Debe ser un número de 9 dígitos que empiece con 9.</div>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label small fw-bold text-muted">Nombre del Cliente</label>
-                                    <input type="text" id="nombreCliente" name="nombreCliente" class="form-control" required>
+                                    <input type="text" id="nombreCliente" name="nombreCliente" class="form-control" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="Solo letras y espacios, incluye tildes y ñ" required>
                                 </div>
                             </div>
                         </div>

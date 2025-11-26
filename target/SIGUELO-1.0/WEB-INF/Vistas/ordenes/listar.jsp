@@ -30,7 +30,9 @@
                 
                 <li class="menu-header">Operaciones</li>
                 <li><a href="${pageContext.request.contextPath}/orden/listar" class="sidebar-link active"><i class="bi bi-box-seam"></i> Órdenes</a></li>
-                <li><a href="${pageContext.request.contextPath}/repartidores/listar" class="sidebar-link"><i class="bi bi-scooter"></i> Repartidores</a></li>
+                <c:if test="${sessionScope.usuario.rol == 'ADMINISTRADOR'}">
+                    <li><a href="${pageContext.request.contextPath}/repartidores/listar" class="sidebar-link"><i class="bi bi-scooter"></i> Repartidores</a></li>
+                </c:if>
                 <li><a href="${pageContext.request.contextPath}/clientes/listar" class="sidebar-link"><i class="bi bi-people-fill"></i> Clientes</a></li>
             </ul>
         </nav>

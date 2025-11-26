@@ -277,6 +277,11 @@ public class ControladorOrden
         
         try
         {
+            celular = (celular != null) ? celular.trim() : "";
+            if (!celular.matches("^9\\d{8}$")) {
+                model.addAttribute("error", "Celular inválido. Debe ser 9 dígitos y empezar con 9.");
+                return "ordenes/registro";
+            }
             // PASO 1: Buscar o registrar cliente
             ClsCliente cliente = clienteDAO.buscarClientePorCelular(celular);
             int idcliente;
